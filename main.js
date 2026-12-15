@@ -84,10 +84,25 @@
 
   // "Continue?" countdown when the final section is on screen
   const count = document.getElementById('count');
+  const countBox = count.parentElement;
   let n = 9, timer;
+  // At 0 the tape rewinds: the digits spin back up to 9 with VHS jitter, then the countdown starts again.
+  const tick = () => {
+    if (n > 0) { n -= 1; count.textContent = n; timer = setTimeout(tick, 1000); return; }
+    timer = setTimeout(() => {
+      countBox.classList.add('is-rw');
+      const back = () => {
+        n += 1; count.textContent = n;
+        if (n < 9) { timer = setTimeout(back, 85); return; }
+        timer = setTimeout(() => { countBox.classList.remove('is-rw'); timer = setTimeout(tick, 1000); }, 220);
+      };
+      timer = setTimeout(back, 120);
+    }, 700);
+  };
   new IntersectionObserver(([e]) => {
-    clearInterval(timer);
+    clearTimeout(timer);
+    countBox.classList.remove('is-rw');
     if (!e.isIntersecting || reduced) return;
-    timer = setInterval(() => { n = n <= 0 ? 9 : n - 1; count.textContent = n; }, 1000);
+    timer = setTimeout(tick, 1000);
   }, { threshold: 0.4 }).observe(document.querySelector('.final'));
 })();
