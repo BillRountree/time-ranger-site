@@ -85,24 +85,54 @@
   // "Continue?" countdown when the final section is on screen
   const count = document.getElementById('count');
   const countBox = count.parentElement;
-  let n = 9, timer;
+  const finalSec = document.querySelector('.final');
+  const warp = document.getElementById('rwTurb');
+  let n = 9, timer, warpRaf;
+  // While rewinding, the whole section warps like a stretched tape: the turbulence drifts every frame.
+  const rw = (on) => {
+    countBox.classList.toggle('is-rw', on);
+    finalSec.classList.toggle('is-rw', on);
+    cancelAnimationFrame(warpRaf);
+    if (!on || !warp) return;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = (t - t0) / 1000;
+      warp.setAttribute('baseFrequency', `${(0.004 + 0.003 * Math.sin(k * 9)).toFixed(4)} ${(0.06 + 0.04 * Math.sin(k * 23)).toFixed(4)}`);
+      warp.setAttribute('seed', String(Math.floor(k * 30) % 50));
+      warpRaf = requestAnimationFrame(step);
+    };
+    warpRaf = requestAnimationFrame(step);
+  };
   // At 0 the tape rewinds: the digits spin back up to 9 with VHS jitter, then the countdown starts again.
   const tick = () => {
     if (n > 0) { n -= 1; count.textContent = n; timer = setTimeout(tick, 1000); return; }
     timer = setTimeout(() => {
-      countBox.classList.add('is-rw');
+      rw(true);
       const back = () => {
         n += 1; count.textContent = n;
-        if (n < 9) { timer = setTimeout(back, 85); return; }
-        timer = setTimeout(() => { countBox.classList.remove('is-rw'); timer = setTimeout(tick, 1000); }, 220);
+        if (n < 9) { timer = setTimeout(back, 130); return; }
+        timer = setTimeout(() => { rw(false); timer = setTimeout(tick, 1000); }, 320);
       };
-      timer = setTimeout(back, 120);
+      timer = setTimeout(back, 260);
     }, 700);
   };
   new IntersectionObserver(([e]) => {
     clearTimeout(timer);
-    countBox.classList.remove('is-rw');
+    rw(false);
     if (!e.isIntersecting || reduced) return;
     timer = setTimeout(tick, 1000);
   }, { threshold: 0.4 }).observe(document.querySelector('.final'));
+})();
+
+// Gameplay loops: play only while on screen, and stay on the poster frame for reduced motion.
+(() => {
+  const loops = document.querySelectorAll('video.loop');
+  if (!loops.length) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  loops.forEach((v) => { v.muted = true; if (still) { v.removeAttribute('autoplay'); v.pause(); } });
+  if (still || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: 0.2 });
+  loops.forEach((v) => io.observe(v));
 })();

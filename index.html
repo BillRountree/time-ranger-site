@@ -123,9 +123,9 @@
       <p class="eyebrow">Key features</p>
       <h2>Everything you loved about the arcade. <em>In your hands.</em></h2>
     </div>
-    <!-- Media slots: swap each .jpg for a .gif / .webm of the same name (see README). -->
+    <!-- Media: each loop is assets/media/<name>.webm + .mp4 with a .jpg poster (see README). -->
     <article class="feature reveal">
-      <div class="feature__media"><div class="glass"><img src="assets/media/feature-dual-wield.jpg" alt="Dual pistols aimed down a moving train carriage" loading="lazy"><span class="tag">GIF soon</span></div></div>
+      <div class="feature__media"><div class="glass"><video class="loop" autoplay muted loop playsinline preload="metadata" poster="assets/media/feature-dual-wield.jpg" aria-label="Two revolvers up as the Trading Post goes off like a bomb"><source src="assets/media/feature-dual-wield.webm" type="video/webm"><source src="assets/media/feature-dual-wield.mp4" type="video/mp4"></video></div></div>
       <div class="feature__copy">
         <p class="feature__num">01</p>
         <h3>Dual-wield gunplay</h3>
@@ -133,7 +133,7 @@
       </div>
     </article>
     <article class="feature feature--flip reveal">
-      <div class="feature__media"><div class="glass"><img src="assets/media/feature-dodge.jpg" alt="Bullets sparking off rocks during a frontier shootout" loading="lazy"><span class="tag">GIF soon</span></div></div>
+      <div class="feature__media"><div class="glass"><video class="loop" autoplay muted loop playsinline preload="metadata" poster="assets/media/feature-dodge.jpg" aria-label="Shooting incoming bullets out of the air on a bank floor, robbers on the balcony above"><source src="assets/media/feature-dodge.webm" type="video/webm"><source src="assets/media/feature-dodge.mp4" type="video/mp4"></video></div></div>
       <div class="feature__copy">
         <p class="feature__num">02</p>
         <h3>Dodge &amp; ricochet</h3>
@@ -141,7 +141,7 @@
       </div>
     </article>
     <article class="feature reveal">
-      <div class="feature__media"><div class="glass"><img src="assets/media/feature-time.jpg" alt="Stage clear screen showing your time and personal best" loading="lazy"><span class="tag">GIF soon</span></div></div>
+      <div class="feature__media"><div class="glass"><video class="loop" autoplay muted loop playsinline preload="metadata" poster="assets/media/feature-time.jpg" aria-label="Each kill adds a second back on the clock in a frontier graveyard shootout"><source src="assets/media/feature-time.webm" type="video/webm"><source src="assets/media/feature-time.mp4" type="video/mp4"></video></div></div>
       <div class="feature__copy">
         <p class="feature__num">03</p>
         <h3>Time is currency</h3>
@@ -149,7 +149,7 @@
       </div>
     </article>
     <article class="feature feature--flip reveal">
-      <div class="feature__media"><div class="glass"><img src="assets/media/feature-boss.jpg" alt="A glowing mech stomps out of the saloon" loading="lazy"><span class="tag">GIF soon</span></div></div>
+      <div class="feature__media"><div class="glass"><video class="loop" autoplay muted loop playsinline preload="metadata" poster="assets/media/feature-boss.jpg" aria-label="The mech boss takes hits at the end of the bank lobby"><source src="assets/media/feature-boss.webm" type="video/webm"><source src="assets/media/feature-boss.mp4" type="video/mp4"></video></div></div>
       <div class="feature__copy">
         <p class="feature__num">04</p>
         <h3>Boss showdowns</h3>
@@ -157,7 +157,7 @@
       </div>
     </article>
     <article class="feature reveal">
-      <div class="feature__media"><div class="glass"><img src="assets/media/feature-paradox.jpg" alt="A train charges through a fractured, floating frontier town" loading="lazy"><span class="tag">GIF soon</span></div></div>
+      <div class="feature__media"><div class="glass"><video class="loop" autoplay muted loop playsinline preload="metadata" poster="assets/media/feature-paradox.jpg" aria-label="A Viking longship sails out of a time rift into the bank"><source src="assets/media/feature-paradox.webm" type="video/webm"><source src="assets/media/feature-paradox.mp4" type="video/mp4"></video></div></div>
       <div class="feature__copy">
         <p class="feature__num">05</p>
         <h3>Time fractures &amp; paradoxes</h3>
@@ -191,8 +191,7 @@
     </div>
     <div class="stages">
       <article class="stage reveal">
-        <img src="assets/media/level-01.jpg" alt="Outlaws pour out of a saloon in the rain" loading="lazy">
-        <span class="tag">GIF soon</span>
+        <img src="assets/media/level-01.jpg" alt="Outlaws line the street under a giant hologram head" loading="lazy">
         <div class="stage__copy">
           <p class="stage__num">Stage 01 · 1880s</p>
           <h3>The Wild West</h3>
@@ -324,11 +323,24 @@
     <svg class="shard" style="--x:10%;--y:20%;--s:60px;--r:-30deg;--d:.2s" viewBox="0 0 100 100"><polygon points="0,30 100,0 40,100"/></svg>
     <svg class="shard" style="--x:85%;--y:30%;--s:76px;--r:20deg;--d:.8s" viewBox="0 0 100 100"><polygon points="10,0 100,60 0,100"/></svg>
     <svg class="shard" style="--x:78%;--y:78%;--s:40px;--r:-12deg;--d:1.4s" viewBox="0 0 100 100"><polygon points="0,0 100,40 30,100"/></svg>
+    <svg class="shard shard--sm" style="--x:4%;--y:62%;--s:34px;--r:-19deg;--d:2.8s" viewBox="0 0 100 100"><polygon points="0,30 100,0 40,100"/></svg>
+    <svg class="shard shard--sm" style="--x:18%;--y:84%;--s:26px;--r:-10deg;--d:2.0s" viewBox="0 0 100 100"><polygon points="10,0 100,60 0,100"/></svg>
+    <svg class="shard shard--sm" style="--x:24%;--y:10%;--s:22px;--r:-51deg;--d:2.5s" viewBox="0 0 100 100"><polygon points="0,0 100,40 30,100"/></svg>
+    <svg class="shard shard--sm" style="--x:36%;--y:90%;--s:30px;--r:-48deg;--d:1.1s" viewBox="0 0 100 100"><polygon points="20,0 100,100 0,70"/></svg>
+    <svg class="shard shard--sm" style="--x:63%;--y:8%;--s:28px;--r:-53deg;--d:2.7s" viewBox="0 0 100 100"><polygon points="0,50 90,0 70,100"/></svg>
+    <svg class="shard shard--sm" style="--x:70%;--y:88%;--s:22px;--r:-33deg;--d:0.1s" viewBox="0 0 100 100"><polygon points="0,30 100,0 40,100"/></svg>
+    <svg class="shard shard--sm" style="--x:93%;--y:12%;--s:30px;--r:-5deg;--d:1.3s" viewBox="0 0 100 100"><polygon points="10,0 100,60 0,100"/></svg>
+    <svg class="shard shard--sm" style="--x:92%;--y:58%;--s:44px;--r:-30deg;--d:0.3s" viewBox="0 0 100 100"><polygon points="0,0 100,40 30,100"/></svg>
+    <svg class="shard shard--sm" style="--x:50%;--y:96%;--s:18px;--r:-6deg;--d:0.2s" viewBox="0 0 100 100"><polygon points="20,0 100,100 0,70"/></svg>
+    <svg class="shard shard--sm" style="--x:30%;--y:40%;--s:18px;--r:12deg;--d:0.4s" viewBox="0 0 100 100"><polygon points="0,50 90,0 70,100"/></svg>
+    <svg class="shard shard--sm" style="--x:72%;--y:48%;--s:20px;--r:-32deg;--d:1.9s" viewBox="0 0 100 100"><polygon points="0,30 100,0 40,100"/></svg>
   </div>
+  <svg class="rw-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="rwWarp" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="rwTurb" type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="rw-fx" aria-hidden="true"><span class="rw-osd">&#9664;&#9664; Rewind</span><span class="rw-bar"></span><span class="rw-bar rw-bar--2"></span></div>
   <div class="wrap final__inner reveal">
     <p class="final__over">Game over?</p>
     <h2>Continue?</h2>
-    <p class="final__count" aria-hidden="true"><span id="count">9</span><span class="final__rw">&#9664;&#9664; Rewind</span></p>
+    <p class="final__count" aria-hidden="true"><span id="count">9</span></p>
     <a class="btn btn--hot btn--big" href="https://www.meta.com/experiences/time-ranger/24452721484379707/" target="_blank" rel="noopener">Wishlist on Meta Quest</a>
   </div>
 </section>
